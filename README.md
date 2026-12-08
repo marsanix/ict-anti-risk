@@ -33,8 +33,11 @@
 ```
 ict-anti-risk/
 ├── app.py                      # Server Backend Flask & REST API (/api/analyze, /api/brands)
+├── narrative.py                # Narasi AI opsional via Hermes Agent API (skor tetap deterministik)
 ├── telegram_bot.py             # Layanan Bot Telegram mandiri (Zero external dependencies)
 ├── test_backend.py             # Test suite otomatis untuk API Flask & Router HTTP
+├── test_narrative.py           # Test integrasi narasi Hermes dengan fake API server
+├── .env.example                # Contoh konfigurasi environment (Hermes API server)
 ├── requirements.txt            # Daftar pustaka Python yang dibutuhkan
 ├── Dockerfile                  # Resep image production (Gunicorn, non-root, healthcheck)
 ├── docker-compose.yml          # Konfigurasi menjalankan container dengan satu perintah
@@ -176,6 +179,38 @@ Akses di browser: `http://127.0.0.1:5000` — cek kesehatan layanan di `http://1
 
 Untuk mem-publish image ke Docker Hub, lihat panduan lengkap di **[`DOCKER.md`](DOCKER.md)**.
 
+### D. Integrasi Narasi AI dengan Hermes Agent (Opsional)
+
+Secara default aplikasi berjalan **tanpa AI**: skor, level, indikator, dan rekomendasi berasal dari mesin aturan deterministik. Jika Anda ingin kalimat hasil analisis disusun ulang oleh AI, aplikasi dapat dihubungkan ke **Hermes Agent API server** (OpenAI-compatible). Hermes **tidak** mengubah skor — ia hanya memperhalus bahasanya. Bila Hermes mati/tidak dikonfigurasi, aplikasi tetap berfungsi normal (`narrative: null`).
+
+1. Aktifkan API server di sisi Hermes (port default `8642`):
+
+```bash
+export API_SERVER_ENABLED=true
+export API_SERVER_HOST=0.0.0.0
+export API_SERVER_PORT=8642
+export API_SERVER_KEY="rahasia-panjang-anda"
+hermes gateway
+```
+
+2. Salin `.env.example` menjadi `.env`, lalu isi:
+
+```dotenv
+HERMES_BASE_URL=http://host.docker.internal:8642/v1
+HERMES_API_KEY=rahasia-panjang-anda
+HERMES_MODEL=hermes-agent
+```
+
+3. Jalankan ulang aplikasi (Docker: `docker compose up -d --build`). Cek dengan:
+
+```bash
+curl http://localhost:5000/api/health   # "hermes_narrative": true
+```
+
+Respons `/api/analyze` akan menyertakan field `narrative`, `narrative_engine`, dan `narrative_model`. Detail lengkap ada di **[`DOCKER.md`](DOCKER.md)**.
+
+> 🔒 Hanya teks yang sudah tersanitasi (PII masked) yang dikirim ke Hermes. Teks mentah pengguna tidak pernah meninggalkan server.
+
 ---
 
 ## 🤖 Menjalankan Telegram Bot Mandiri (`telegram_bot.py`)
@@ -209,7 +244,7 @@ python telegram_bot.py --demo
 
 ## 🧪 Menjalankan Pengujian Otomatis (Test Suites)
 
-Proyek ini dilengkapi 2 rangkaian pengujian otomatis independen:
+Proyek ini dilengkapi 3 rangkaian pengujian otomatis independen:
 
 ### 1. Uji Backend REST API & Router HTTP
 Menguji kepatuhan status code, penolakan input kosong/salah, sanitasi error 500/404, dan konsistensi respon:
@@ -224,6 +259,13 @@ Menguji 30 kasus riil (Phishing Bank, Kurir APK, Hadiah E-commerce, Loker Like &
 python fraud-detection/test_all.py
 ```
 *(Hasil: 30/30 Kasus Lolos — Akurasi 100.00% & PII Masking Terverifikasi)*
+
+### 3. Uji Integrasi Narasi Hermes Agent
+Menguji pemanggilan Hermes API server, pengiriman Bearer token, pemakaian teks yang sudah di-mask (bukan teks mentah), serta fallback saat Hermes mati — memakai server tiruan lokal sehingga tidak memerlukan Hermes asli:
+```bash
+python test_narrative.py
+```
+*(Hasil: Semua pemeriksaan lolos, termasuk skor deterministik yang tidak berubah)*
 
 ---
 

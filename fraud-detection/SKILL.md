@@ -65,7 +65,7 @@ python3 ../fraud_web_app.py
 # Submit text via the form to get risk analysis results
 ```
 
-The web app uses the same deterministic pattern-matching analyzer from this skill, without LLM dependencies.
+The web app uses the same deterministic pattern-matching analyzer from this skill, without LLM dependencies. Optionally, it can also call a Hermes Agent API server (`HERMES_BASE_URL`) to rephrase the explanation in natural language; the risk score and indicators always remain deterministic.
 
 ## Quick Reference
 

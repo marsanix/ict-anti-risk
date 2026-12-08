@@ -1,0 +1,1114 @@
+<title>Topologi Raksana AI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f1ea;
+    --surface: #fbfaf5;
+    --surface-2: #efece2;
+    --ink: #1a222c;
+    --ink-soft: #39434f;
+    --muted: #5e6874;
+    --line: #d6d2c6;
+    --line-strong: #b3ae9f;
+    --accent: #b23a2e;
+    --accent-soft: #f1dcd7;
+    --teal: #1f6f6b;
+    --teal-soft: #dcebe8;
+    --platform: rgba(31, 111, 107, 0.04);
+    --code-bg: #e9e5d9;
+    --focus: #1f6f6b;
+    --mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12171d;
+      --surface: #1a2028;
+      --surface-2: #232b35;
+      --ink: #e9e6dc;
+      --ink-soft: #c9cbc5;
+      --muted: #a0a9b4;
+      --line: #333c47;
+      --line-strong: #4c5764;
+      --accent: #e5796b;
+      --accent-soft: #39231f;
+      --teal: #63bdb4;
+      --teal-soft: #1c3332;
+      --platform: rgba(99, 189, 180, 0.055);
+      --code-bg: #232b35;
+      --focus: #63bdb4;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #12171d;
+    --surface: #1a2028;
+    --surface-2: #232b35;
+    --ink: #e9e6dc;
+    --ink-soft: #c9cbc5;
+    --muted: #a0a9b4;
+    --line: #333c47;
+    --line-strong: #4c5764;
+    --accent: #e5796b;
+    --accent-soft: #39231f;
+    --teal: #63bdb4;
+    --teal-soft: #1c3332;
+    --platform: rgba(99, 189, 180, 0.055);
+    --code-bg: #232b35;
+    --focus: #63bdb4;
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  a {
+    color: var(--teal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .masthead {
+    padding-block: clamp(28px, 4.5vw, 56px) clamp(22px, 3vw, 36px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kicker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .kicker .mark {
+    color: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Archivo', 'Segoe UI', sans-serif;
+    font-size: clamp(2.55rem, 6.4vw, 4.7rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    margin: clamp(18px, 3vw, 28px) 0 16px;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 64ch;
+    font-size: clamp(1rem, 1.4vw, 1.08rem);
+    line-height: 1.62;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    margin: clamp(20px, 3vw, 30px) 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .meta dt {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .meta dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+
+  .section {
+    padding-block: clamp(36px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+  }
+
+  .masthead + .section {
+    border-top: 0;
+  }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: clamp(18px, 2.5vw, 28px);
+  }
+
+  h2 {
+    font-family: 'Archivo', 'Segoe UI', sans-serif;
+    font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .section-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .intro-p {
+    max-width: 70ch;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin: 0 0 24px;
+    font-size: 0.98rem;
+  }
+
+  .diagram-figure {
+    margin: 0;
+  }
+
+  .diagram-frame {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: clamp(10px, 1.8vw, 20px);
+    overflow-x: auto;
+  }
+
+  .diagram {
+    width: 100%;
+    height: auto;
+    display: block;
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .diagram .dg-platform {
+    fill: var(--platform);
+    stroke: var(--line-strong);
+    stroke-width: 1.1;
+    stroke-dasharray: 7 5;
+  }
+
+  .diagram .dg-box {
+    fill: var(--surface);
+    stroke: var(--line);
+    stroke-width: 1.1;
+  }
+
+  .diagram .dg-box-strong {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1.3;
+  }
+
+  .diagram .dg-subbox {
+    fill: var(--surface-2);
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .diagram .dg-chip {
+    fill: var(--code-bg);
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .diagram .dg-optional {
+    stroke-dasharray: 4 3;
+  }
+
+  .diagram .dg-title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    fill: var(--ink);
+  }
+
+  .diagram .dg-sub {
+    font-size: 11.5px;
+    fill: var(--muted);
+  }
+
+  .diagram .dg-subhead {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    fill: var(--ink);
+  }
+
+  .diagram .dg-body {
+    font-size: 11.5px;
+    fill: var(--ink-soft);
+  }
+
+  .diagram .dg-mono {
+    font-family: var(--mono);
+    font-size: 10px;
+    fill: var(--muted);
+  }
+
+  .diagram .dg-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    fill: var(--muted);
+    letter-spacing: 0.01em;
+  }
+
+  .diagram .dg-label-accent {
+    fill: var(--accent);
+  }
+
+  .diagram .dg-edge {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .diagram .dg-edge-accent {
+    stroke: var(--accent);
+    stroke-width: 1.7;
+    fill: none;
+    stroke-dasharray: 5 4;
+  }
+
+  .diagram .dg-edge-cred {
+    stroke: var(--accent);
+    stroke-width: 1.7;
+    fill: none;
+  }
+
+  .diagram .dg-marker-muted {
+    fill: var(--muted);
+  }
+
+  .diagram .dg-marker-accent {
+    fill: var(--accent);
+  }
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 82ch;
+  }
+
+  figcaption strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .key {
+    width: 26px;
+    height: 0;
+    border-top: 2px solid var(--muted);
+    display: inline-block;
+  }
+
+  .key.dashed {
+    border-top-style: dashed;
+    border-top-color: var(--accent);
+  }
+
+  .key.platform {
+    width: 18px;
+    height: 12px;
+    border: 1px dashed var(--line-strong);
+  }
+
+  .diagram-narrow {
+    display: none;
+  }
+
+  .flow-card {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .flow-card h3 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+
+  .mnode {
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    border-radius: 3px;
+    padding: 9px 11px;
+    min-width: 0;
+  }
+
+  .mnode strong {
+    display: block;
+    font-family: 'Archivo', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .mnode span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 1px;
+    overflow-wrap: anywhere;
+  }
+
+  .mlink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0 6px 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  .mlink::before {
+    content: "";
+    flex: 0 0 2px;
+    width: 2px;
+    height: 16px;
+    background: var(--line-strong);
+  }
+
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .path {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: clamp(18px, 2.2vw, 26px);
+    min-width: 0;
+  }
+
+  .path.telegram {
+    border-top-color: var(--teal);
+  }
+
+  .path-kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+
+  .path h3 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 1.14rem;
+    letter-spacing: -0.015em;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .path .path-sub {
+    margin: 6px 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: grid;
+    gap: 16px;
+    counter-reset: step;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    margin-top: 1px;
+  }
+
+  .path.telegram .steps li::before {
+    color: var(--teal);
+  }
+
+  .steps strong {
+    display: block;
+    font-size: 0.92rem;
+    margin-bottom: 3px;
+    line-height: 1.35;
+  }
+
+  .steps p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+  }
+
+  table.stack {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .stack th {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--muted);
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    font-weight: 500;
+  }
+
+  .stack td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .stack tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .stack .layer {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .stack .tech {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .stack .role {
+    color: var(--ink-soft);
+  }
+
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+  }
+
+  .note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--teal);
+    padding: 16px 18px;
+    border-radius: 3px;
+    min-width: 0;
+  }
+
+  .note.warn {
+    border-left-color: var(--accent);
+  }
+
+  .note h3 {
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.98rem;
+    margin: 0 0 7px;
+    letter-spacing: -0.01em;
+  }
+
+  .note p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 26px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 24px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 840px) {
+    .paths {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .diagram-wide {
+      display: none;
+    }
+
+    .diagram-narrow {
+      display: grid;
+      gap: 14px;
+    }
+
+    .legend {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker">
+      <span><span class="mark">■</span> Arsitektur sistem · Raksana AI</span>
+      <span>Rev. 1.0 · November 2026</span>
+    </div>
+    <h1>Topologi Raksana AI</h1>
+    <p class="lead">
+      Satu mesin aturan deterministik, dua kanal akses, dan satu lapisan narasi opsional.
+      Diagram ini memetakan bagaimana container web, Hermes Agent, Telegram, dan penyedia model AI
+      saling terhubung di InstaCloud.
+    </p>
+    <dl class="meta-strip">
+      <div class="meta">
+        <dt>Image</dt>
+        <dd>marsanix/raksana-ai:1.0.0</dd>
+      </div>
+      <div class="meta">
+        <dt>Web server</dt>
+        <dd>Flask + Gunicorn · :5000</dd>
+      </div>
+      <div class="meta">
+        <dt>Hermes API</dt>
+        <dd>OpenAI-compatible · :8642</dd>
+      </div>
+      <div class="meta">
+        <dt>Registry</dt>
+        <dd>Docker Hub</dd>
+      </div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="peta">
+      <div class="section-head">
+        <h2 id="peta">Peta sistem</h2>
+        <span class="section-note">Runtime + rilis</span>
+      </div>
+      <p class="intro-p">
+        Kotak putus-putus besar adalah batas platform InstaCloud. Di dalamnya ada dua server:
+        container web yang menyajikan UI dan API, serta Hermes Agent yang menjalankan skill untuk
+        jalur Telegram dan menyediakan API narasi untuk web. Keduanya memakai mesin aturan yang sama.
+      </p>
+
+      <figure class="diagram-figure">
+        <div class="diagram-frame">
+          <svg class="diagram diagram-wide" viewBox="0 0 1240 960" role="img" aria-label="Topologi Raksana AI: developer membangun dan mendorong image ke Docker Hub; InstaCloud menjalankan container web dan Hermes Agent; container web memanggil API server Hermes secara opsional; Hermes terhubung ke Telegram Bot API dan ke penyedia model AI dengan API key; pengguna mengakses lewat browser dan Telegram.">
+            <defs>
+              <marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="dg-marker-muted" d="M0,0 L10,5 L0,10 z"/>
+              </marker>
+              <marker id="dg-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path class="dg-marker-accent" d="M0,0 L10,5 L0,10 z"/>
+              </marker>
+            </defs>
+
+            <rect class="dg-platform" x="30" y="250" width="880" height="550" rx="8"/>
+            <text class="dg-title" x="48" y="278">InstaCloud</text>
+            <text class="dg-sub" x="48" y="296">jaringan privat · ingress TLS</text>
+
+            <rect class="dg-box" x="40" y="40" width="250" height="120" rx="5"/>
+            <text class="dg-title" x="60" y="68">Developer lokal</text>
+            <text class="dg-body" x="60" y="92">kode sumber + Dockerfile</text>
+            <text class="dg-mono" x="60" y="116">docker build -t …</text>
+            <text class="dg-mono" x="60" y="134">docker push …</text>
+
+            <rect class="dg-box" x="350" y="40" width="300" height="120" rx="5"/>
+            <text class="dg-title" x="370" y="68">Docker Hub</text>
+            <text class="dg-body" x="370" y="92">registry image publik</text>
+            <text class="dg-mono" x="370" y="116">marsanix/raksana-ai</text>
+            <text class="dg-mono" x="370" y="134">tag 1.0.0 · latest</text>
+
+            <rect class="dg-box-strong" x="60" y="315" width="410" height="340" rx="5"/>
+            <text class="dg-title" x="80" y="344">Web Server</text>
+            <text class="dg-sub" x="80" y="363">container · Flask + Gunicorn</text>
+            <rect class="dg-chip" x="80" y="374" width="252" height="22" rx="3"/>
+            <text class="dg-mono" x="90" y="389">image: marsanix/raksana-ai:1.0.0</text>
+
+            <rect class="dg-subbox" x="75" y="408" width="180" height="78" rx="4"/>
+            <text class="dg-subhead" x="91" y="430">UI statis</text>
+            <text class="dg-body" x="91" y="449">HTML · CSS · JS</text>
+            <text class="dg-body" x="91" y="467">riwayat di LocalStorage</text>
+
+            <rect class="dg-subbox" x="270" y="408" width="185" height="78" rx="4"/>
+            <text class="dg-subhead" x="286" y="430">REST API</text>
+            <text class="dg-mono" x="286" y="449">/api/analyze</text>
+            <text class="dg-mono" x="286" y="467">/api/health</text>
+
+            <rect class="dg-subbox" x="75" y="500" width="380" height="80" rx="4"/>
+            <text class="dg-subhead" x="91" y="523">Mesin deterministik</text>
+            <text class="dg-body" x="91" y="542">analyze.py · 5 indikator · skor maks 20</text>
+            <text class="dg-body" x="91" y="560">PII masking sebelum teks keluar</text>
+
+            <rect class="dg-subbox dg-optional" x="75" y="595" width="380" height="45" rx="4"/>
+            <text class="dg-subhead" x="91" y="614">narrative.py</text>
+            <text class="dg-body" x="91" y="631">opsional · hanya menyusun kalimat</text>
+
+            <rect class="dg-box-strong" x="620" y="315" width="270" height="340" rx="5"/>
+            <text class="dg-title" x="640" y="344">Hermes Agent</text>
+            <text class="dg-sub" x="640" y="363">server agen · Nous Research</text>
+
+            <rect class="dg-subbox" x="635" y="380" width="240" height="50" rx="4"/>
+            <text class="dg-subhead" x="649" y="399">Gateway Telegram</text>
+            <text class="dg-body" x="649" y="417">long polling / webhook</text>
+
+            <rect class="dg-subbox" x="635" y="445" width="240" height="50" rx="4"/>
+            <text class="dg-subhead" x="649" y="464">Agent + skill</text>
+            <text class="dg-body" x="649" y="482">fraud-detection (SKILL.md)</text>
+
+            <rect class="dg-subbox" x="635" y="510" width="240" height="55" rx="4"/>
+            <text class="dg-subhead" x="649" y="529">API Server :8642</text>
+            <text class="dg-mono" x="649" y="548">OpenAI-compatible · Bearer</text>
+
+            <rect class="dg-subbox" x="635" y="580" width="240" height="55" rx="4"/>
+            <text class="dg-subhead" x="649" y="599">Web UI /login</text>
+            <text class="dg-mono" x="649" y="618">cookie session · terpisah</text>
+
+            <rect class="dg-box-strong" x="970" y="340" width="240" height="220" rx="5"/>
+            <text class="dg-title" x="990" y="368">AI Model Provider</text>
+            <text class="dg-sub" x="990" y="388">custom · OpenAI-compatible</text>
+            <text class="dg-body" x="990" y="420">Model LLM untuk</text>
+            <text class="dg-body" x="990" y="438">menyusun bahasa balasan</text>
+            <text class="dg-body" x="990" y="456">dan narasi web.</text>
+            <rect class="dg-chip" x="990" y="480" width="150" height="24" rx="3"/>
+            <text class="dg-mono" x="1000" y="496">API key · runtime</text>
+
+            <rect class="dg-box-strong" x="620" y="835" width="270" height="90" rx="5"/>
+            <text class="dg-title" x="640" y="862">Telegram Bot API</text>
+            <text class="dg-sub" x="640" y="882">layanan cloud Telegram</text>
+            <text class="dg-mono" x="640" y="902">update pesan · pengiriman balasan</text>
+
+            <rect class="dg-box-strong" x="60" y="835" width="250" height="90" rx="5"/>
+            <text class="dg-title" x="80" y="862">Pengguna web</text>
+            <text class="dg-sub" x="80" y="882">browser desktop / ponsel</text>
+            <text class="dg-mono" x="80" y="902">HTTPS ke InstaCloud</text>
+
+            <rect class="dg-box-strong" x="970" y="835" width="240" height="90" rx="5"/>
+            <text class="dg-title" x="990" y="862">Pengguna Telegram</text>
+            <text class="dg-sub" x="990" y="882">aplikasi Telegram</text>
+            <text class="dg-mono" x="990" y="902">chat dengan bot</text>
+
+            <text class="dg-label" x="320" y="30" text-anchor="middle">docker push</text>
+            <path class="dg-edge" d="M290 100 H350" marker-end="url(#dg-arrow)"/>
+
+            <text class="dg-label" x="512" y="197">docker pull</text>
+            <text class="dg-label" x="512" y="212">saat deploy</text>
+            <path class="dg-edge" d="M500 160 V225 H325 V315" marker-end="url(#dg-arrow)"/>
+
+            <path class="dg-edge-accent" d="M470 540 H620" marker-end="url(#dg-arrow-accent)"/>
+            <text class="dg-label dg-label-accent" x="545" y="524" text-anchor="middle">POST /v1/chat/completions</text>
+            <text class="dg-label" x="545" y="558" text-anchor="middle">Bearer · teks ter-mask</text>
+
+            <path class="dg-edge-cred" d="M890 450 H970" marker-end="url(#dg-arrow-accent)"/>
+            <text class="dg-label dg-label-accent" x="930" y="432" text-anchor="middle">HTTPS</text>
+            <text class="dg-label dg-label-accent" x="930" y="468" text-anchor="middle">API key</text>
+
+            <path class="dg-edge" d="M755 655 V835" marker-start="url(#dg-arrow)" marker-end="url(#dg-arrow)"/>
+            <text class="dg-label" x="767" y="740">long polling</text>
+            <text class="dg-label" x="767" y="756">update / balasan</text>
+
+            <path class="dg-edge" d="M185 835 V655" marker-end="url(#dg-arrow)"/>
+            <text class="dg-label" x="197" y="742">HTTPS</text>
+            <text class="dg-label" x="197" y="758">TLS ingress</text>
+
+            <path class="dg-edge" d="M970 880 H890" marker-end="url(#dg-arrow)"/>
+            <text class="dg-label" x="930" y="868" text-anchor="middle">pesan</text>
+
+            <text class="dg-label dg-label-accent" x="320" y="720">CATATAN JARINGAN</text>
+            <text class="dg-body" x="320" y="742">Web memanggil API server lewat DNS internal,</text>
+            <text class="dg-body" x="320" y="760">bukan lewat URL web UI publik.</text>
+            <text class="dg-body" x="320" y="778">API server :8642 harus dijangkau dari jaringan internal.</text>
+          </svg>
+
+          <div class="diagram-narrow" role="group" aria-label="Versi ringkas topologi untuk layar sempit">
+            <div class="flow-card">
+              <h3>Rilis image</h3>
+              <div class="mnode"><strong>Developer lokal</strong><span>docker build · docker push</span></div>
+              <div class="mlink">push ke registry</div>
+              <div class="mnode"><strong>Docker Hub</strong><span>marsanix/raksana-ai:1.0.0 · latest</span></div>
+              <div class="mlink">docker pull saat deploy</div>
+              <div class="mnode"><strong>Web Server · InstaCloud</strong><span>container Flask + Gunicorn :5000</span></div>
+            </div>
+
+            <div class="flow-card">
+              <h3>Jalur web</h3>
+              <div class="mnode"><strong>Browser pengguna</strong><span>HTTPS · TLS ingress InstaCloud</span></div>
+              <div class="mlink">POST /api/analyze</div>
+              <div class="mnode"><strong>Web Server</strong><span>PII masking → analisis deterministik → skor</span></div>
+              <div class="mlink">opsional · narrative.py · Bearer</div>
+              <div class="mnode"><strong>Hermes API :8642</strong><span>menyusun narasi; skor tidak berubah</span></div>
+              <div class="mlink">API key</div>
+              <div class="mnode"><strong>AI Model Provider</strong><span>custom · OpenAI-compatible</span></div>
+            </div>
+
+            <div class="flow-card">
+              <h3>Jalur Telegram</h3>
+              <div class="mnode"><strong>Aplikasi Telegram</strong><span>pengguna mengirim pesan</span></div>
+              <div class="mlink">pesan</div>
+              <div class="mnode"><strong>Telegram Bot API</strong><span>layanan cloud Telegram</span></div>
+              <div class="mlink">long polling · update</div>
+              <div class="mnode"><strong>Hermes Gateway</strong><span>agent + skill fraud-detection</span></div>
+              <div class="mlink">API key</div>
+              <div class="mnode"><strong>AI Model Provider</strong><span>menyusun bahasa balasan</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <strong>Gambar 1.</strong> Container web dan Hermes berjalan di jaringan privat InstaCloud.
+          Image web dibangun developer di lokal, didorong ke Docker Hub, lalu ditarik saat deploy.
+          Garis aksen putus-putus adalah panggilan narasi opsional dari web ke API server Hermes.
+        </figcaption>
+        <div class="legend" aria-label="Legenda diagram">
+          <span><i class="key"></i> alur utama</span>
+          <span><i class="key dashed"></i> opsional (narasi)</span>
+          <span><i class="key platform"></i> batas InstaCloud</span>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="jalur">
+      <div class="section-head">
+        <h2 id="jalur">Dua jalur permintaan</h2>
+        <span class="section-note">Web dan Telegram</span>
+      </div>
+      <p class="intro-p">
+        Kedua kanal memakai perhitungan yang sama, tetapi titik eksekusinya berbeda. Di web, skor
+        dihitung di container lalu Hermes hanya membahasakan hasil. Di Telegram, Hermes menjalankan
+        skill dan memakai model untuk menyusun balasan.
+      </p>
+
+      <div class="paths">
+        <article class="path web">
+          <p class="path-kicker">Jalur A</p>
+          <h3>Web</h3>
+          <p class="path-sub">Browser → container web → narasi opsional</p>
+          <ol class="steps">
+            <li>
+              <div>
+                <strong>Browser mengirim pesan</strong>
+                <p><code>POST /api/analyze</code> masuk lewat HTTPS dan TLS ingress InstaCloud. Server tidak menyimpan percakapan.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>PII disamarkan lebih dulu</strong>
+                <p>Nomor rekening, telepon, email, dan OTP diganti penanda seperti <code>[OTP_1]</code> sebelum aturan dijalankan.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Skor dihitung deterministik</strong>
+                <p>Lima indikator berbobot, maksimum 20: 0–3 RENDAH, 4–10 SEDANG, 11–20 TINGGI. Tidak ada LLM di langkah ini.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Narasi opsional</strong>
+                <p>Jika API server Hermes aktif, teks ter-mask dan hasil JSON dikirim ke <code>/v1/chat/completions</code>. Hermes hanya menyusun kalimat; skor tidak diubah.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Respons kembali ke pengguna</strong>
+                <p>UI menampilkan skor, indikator, rekomendasi, dan narasi bila ada. Riwayat disimpan di LocalStorage hanya setelah consent.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <article class="path telegram">
+          <p class="path-kicker">Jalur B</p>
+          <h3>Telegram</h3>
+          <p class="path-sub">Aplikasi → Bot API → Hermes → model</p>
+          <ol class="steps">
+            <li>
+              <div>
+                <strong>Pesan masuk ke bot</strong>
+                <p>Pengguna mengirim pesan ke bot Telegram. Hermes Gateway mengambil update lewat long polling atau webhook.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Skill dijalankan</strong>
+                <p>Hermes memuat skill <code>fraud-detection</code> dan menjalankan <code>analyze.py</code> yang sama: masking PII lalu skor deterministik.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Model menyusun balasan</strong>
+                <p>Hermes memanggil AI Model Provider custom yang kompatibel OpenAI memakai API key. Angka dan level tetap berasal dari mesin aturan.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Balasan dikirim</strong>
+                <p>Hasil dikirim ke Telegram Bot API, lalu tampil di aplikasi pengguna. Tidak ada basis data percakapan di sisi server.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="teknologi">
+      <div class="section-head">
+        <h2 id="teknologi">Tumpukan teknologi</h2>
+        <span class="section-note">Layer per layer</span>
+      </div>
+      <div class="table-scroll">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th scope="col">Lapisan</th>
+              <th scope="col">Teknologi</th>
+              <th scope="col">Peran</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="layer">Kanal</td>
+              <td class="tech">Browser · aplikasi Telegram</td>
+              <td class="role">Antarmuka yang dipakai pengguna.</td>
+            </tr>
+            <tr>
+              <td class="layer">Edge</td>
+              <td class="tech">Ingress InstaCloud + TLS</td>
+              <td class="role">Terminasi HTTPS dan routing ke container web.</td>
+            </tr>
+            <tr>
+              <td class="layer">Aplikasi web</td>
+              <td class="tech">Python 3.12 · Flask · Gunicorn 23</td>
+              <td class="role">Menyajikan UI dan REST API di port 5000; 4 worker × 2 thread.</td>
+            </tr>
+            <tr>
+              <td class="layer">Mesin aturan</td>
+              <td class="tech"><code>analyze.py</code> · regex PII · 5 indikator berbobot</td>
+              <td class="role">Skor deterministik maksimum 20, memakai <code>domains.json</code> berisi 12 brand resmi.</td>
+            </tr>
+            <tr>
+              <td class="layer">Narasi</td>
+              <td class="tech"><code>narrative.py</code> → Hermes API</td>
+              <td class="role">Mengubah hasil menjadi kalimat; bila gagal, field <code>narrative</code> bernilai <code>null</code>.</td>
+            </tr>
+            <tr>
+              <td class="layer">Container</td>
+              <td class="tech">Docker · <code>python:3.12-slim</code> · non-root UID 1001</td>
+              <td class="role">Image ±126 MB dengan HEALTHCHECK ke <code>/api/health</code>.</td>
+            </tr>
+            <tr>
+              <td class="layer">Registry</td>
+              <td class="tech">Docker Hub · <code>marsanix/raksana-ai:1.0.0</code> / <code>:latest</code></td>
+              <td class="role">Distribusi image dari mesin developer ke InstaCloud.</td>
+            </tr>
+            <tr>
+              <td class="layer">Agen</td>
+              <td class="tech">Hermes Agent (Nous Research) · gateway · <code>SKILL.md</code></td>
+              <td class="role">Menjalankan skill <code>fraud-detection</code> pada jalur Telegram.</td>
+            </tr>
+            <tr>
+              <td class="layer">API agen</td>
+              <td class="tech">Hermes API server :8642 · OpenAI-compatible · Bearer</td>
+              <td class="role">Titik integrasi narasi untuk container web.</td>
+            </tr>
+            <tr>
+              <td class="layer">Model</td>
+              <td class="tech">Custom provider · API key</td>
+              <td class="role">LLM untuk bahasa dan narasi; bukan penentu skor.</td>
+            </tr>
+            <tr>
+              <td class="layer">Rahasia</td>
+              <td class="tech">Environment runtime / platform secret</td>
+              <td class="role"><code>HERMES_API_KEY</code> tidak pernah di-bake ke image; <code>.env</code> di luar Git dan build context.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="catatan">
+      <div class="section-head">
+        <h2 id="catatan">Batas dan asumsi</h2>
+        <span class="section-note">Operasional</span>
+      </div>
+      <div class="notes">
+        <article class="note warn">
+          <h3>Web UI bukan API server</h3>
+          <p>
+            URL Hermes yang tersedia saat ini adalah web UI dengan login cookie. Rute API-nya berada
+            di belakang sesi dan port 8642 tidak terjangkau dari internet. Untuk narasi, aktifkan API
+            server lalu hubungkan container web ke alamat internalnya, misalnya
+            <code>http://hermes.insta.internal:8642/v1</code>.
+          </p>
+        </article>
+        <article class="note">
+          <h3>Rahasia hanya saat runtime</h3>
+          <p>
+            <code>HERMES_API_KEY</code> diberikan lewat environment atau secret manager platform.
+            Dockerfile sengaja tidak mendeklarasikannya. <code>.env</code> masuk <code>.gitignore</code>
+            dan <code>.dockerignore</code>, jadi kunci tidak ikut ke Git atau ke image.
+          </p>
+        </article>
+        <article class="note">
+          <h3>Hanya teks ter-mask yang keluar</h3>
+          <p>
+            Web tidak mengirim pesan mentah ke Hermes atau ke penyedia model. Yang dikirim adalah teks
+            yang sudah disanitasi dan hasil analisis deterministik. Model tidak pernah melihat OTP,
+            nomor rekening, atau nomor telepon asli.
+          </p>
+        </article>
+        <article class="note">
+          <h3>Tetap jalan tanpa Hermes</h3>
+          <p>
+            Jika Hermes mati atau <code>HERMES_BASE_URL</code> kosong, <code>/api/analyze</code> tetap
+            mengembalikan skor, indikator, dan rekomendasi. Hanya narasi yang hilang; pengguna tidak
+            kehilangan hasil utama.
+          </p>
+        </article>
+        <article class="note">
+          <h3>Bot mandiri di repo</h3>
+          <p>
+            Repo juga menyertakan <code>telegram_bot.py</code> yang memanggil <code>analyze.py</code>
+            langsung tanpa Hermes. Diagram ini menggambarkan jalur Hermes–Telegram, bukan bot mandiri
+            tersebut.
+          </p>
+        </article>
+        <article class="note">
+          <h3>Asumsi jaringan</h3>
+          <p>
+            Kedua server berada dalam satu jaringan privat InstaCloud. Container web menarik image
+            dari Docker Hub saat deploy, dan API server Hermes dapat dijangkau lewat DNS internal.
+            Bila asumsi ini tidak terpenuhi, narasi jatuh ke fallback tanpa mengganggu skor.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Raksana AI · Topologi sistem · 10 November 2026</span>
+    <span>Sumber: app.py · narrative.py · Dockerfile · fraud-detection/SKILL.md</span>
+  </footer>
+</div>

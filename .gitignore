@@ -3,3 +3,8 @@ __pycache__/
 *.pyc
 .DS_Store
 *.egg-info/
+
+# Secrets / local environment
+.env
+.env.*
+!.env.example

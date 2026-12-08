@@ -31,6 +31,10 @@ except ImportError as err:
     logger.error("Failed to import analyze from %s: %s", FRAUD_DETECTION_DIR, err)
     raise
 
+# Optional AI narrative layer (Hermes Agent API server).
+# Scoring stays deterministic; Hermes only rephrases the explanation.
+import narrative as narrative_layer
+
 # Initialize Flask application
 app = Flask(
     __name__,
@@ -54,7 +58,8 @@ def health_check():
     return jsonify({
         "status": "online",
         "service": "Raksana AI Fraud Detection API",
-        "version": "1.0.0"
+        "version": "1.0.0",
+        "hermes_narrative": narrative_layer.is_enabled()
     }), 200
 
 
@@ -134,15 +139,30 @@ def analyze_message():
     try:
         result = analyze(raw_message)
 
-        # 7. Return structured response matching analyze.py output
-        return jsonify({
+        # 7. Optionally let the Hermes Agent rephrase the explanation.
+        #    The score/level/indicators/recommendations above never change;
+        #    if Hermes is unavailable the response is still complete.
+        ai_narrative = narrative_layer.generate_narrative(result)
+
+        response_payload = {
             "success": True,
             "risk_score": result["risk_score"],
             "risk_level": result["risk_level"],
             "indicators": result["indicators"],
             "recommendations": result["recommendations"],
-            "masked_message": result["masked_message"]
-        }), 200
+            "masked_message": result["masked_message"],
+            "narrative": None,
+            "narrative_engine": None,
+            "narrative_model": None,
+        }
+        if ai_narrative:
+            response_payload.update({
+                "narrative": ai_narrative["text"],
+                "narrative_engine": ai_narrative["engine"],
+                "narrative_model": ai_narrative.get("model"),
+            })
+
+        return jsonify(response_payload), 200
 
     except Exception as exc:
         # Log internal error without exposing sensitive system trace to client

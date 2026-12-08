@@ -91,16 +91,19 @@ Arsitektur sistem Raksana AI terbagi menjadi 4 lapisan utama:
 - **Telegram Bot (`telegram_bot.py`)**:
   - Berinteraksi langsung melalui protokol HTTP Telegram Bot API tanpa dependensi eksternal berat (menggunakan pustaka standar Python `urllib`).
   - Mengirimkan hasil analisis terformat rapi (Markdown) dan secara cerdas menyaring pesan obrolan umum jika skor risiko = 0.
-- **Hermes CLI (`SKILL.md`)**:
-  - Adapter CLI untuk integrasi ekosistem agen cerdas Hermes (`hermes -s fraud-detection -q "pesan"`).
+- **Hermes Agent API Server (Opsional)**:
+  - Narasi hasil analisis dapat disusun ulang oleh Hermes Agent melalui API server OpenAI-compatible (`POST /v1/chat/completions`, default port `8642`).
+  - Skor, level, indikator, dan rekomendasi **tidak pernah** diubah oleh agen; Hermes hanya memperhalus bahasa.
+  - Jika Hermes tidak dikonfigurasi atau tidak tersedia, aplikasi tetap berjalan normal (`narrative: null`).
 
-### 3.2 Service Layer (`app.py`)
+### 3.2 Service Layer (`app.py` & `narrative.py`)
 - Dibangun menggunakan microframework Flask.
 - Menyediakan endpoint REST API:
   - `GET /`: Menyajikan antarmuka visual pengguna.
-  - `GET /api/health`: Endpoint pemantauan status kesehatan server.
+  - `GET /api/health`: Endpoint pemantauan status kesehatan server (termasuk status integrasi Hermes).
   - `GET /api/brands`: Mengembalikan kamus brand resmi terdaftar.
   - `POST /api/analyze`: Menerima payload JSON `{"message": "..."}`, memvalidasi tipe data dan batasan panjang teks (maksimum 5.000 karakter), lalu mengeksekusi fungsi engine `analyze()`.
+- `narrative.py` menjadi lapisan opsional yang memanggil Hermes API server dengan **hanya teks yang sudah di-mask** (bukan teks mentah) dan mengembalikan field `narrative`, `narrative_engine`, serta `narrative_model`.
 
 ### 3.3 Core Engine (`fraud-detection/analyze.py`)
 - Modul mandiri tanpa pustaka pihak ketiga eksternal (murni Python Standard Library: `re`, `json`, `pathlib`).
@@ -125,6 +128,7 @@ sequenceDiagram
     participant Server as Adapter / Service Layer (Flask / Bot)
     participant Core as Deterministic Engine (analyze.py)
     participant Dict as Brand Dictionary (domains.json)
+    participant Hermes as Hermes Agent API (Opsional)
 
     Pengguna->>Interface: Kirim pesan mencurigakan
     Interface->>Server: Request Analisis (POST / Payload Pesan)
@@ -138,6 +142,10 @@ sequenceDiagram
     Core->>Core: [5] Hitung total skor (0-20) & tetapkan Risk Level
     Core->>Core: [6] Susun daftar rekomendasi mitigasi
     Core-->>Server: JSON Result (score, level, indicators, recommendations, masked_text)
+    opt Narasi AI (HERMES_BASE_URL dikonfigurasi)
+        Server->>Hermes: POST /v1/chat/completions (hasil deterministik + masked_text)
+        Hermes-->>Server: Teks narasi (skor & indikator tidak diubah)
+    end
     Server-->>Interface: HTTP 200 Response
     Interface-->>Pengguna: Tampilkan Skor, Visual Meter, Masked Text, & Tombol Cetak PDF
     opt Simpan Riwayat Lokal (Dengan Persetujuan)
@@ -180,6 +188,9 @@ Sesuai dengan ketentuan **Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Da
    - Alamat Email: `\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b` $\rightarrow$ `[EMAIL_N]`
    - Kode OTP: `\bOTP\s*\d{4,6}\b` $\rightarrow$ `[OTP_N]`
    - Kode PIN: `\b\d{4}\b` $\rightarrow$ `[PIN_N]`
+
+1b. **Sanitization Before External Calls**:
+   Jika narasi AI diaktifkan, yang dikirim ke Hermes Agent hanyalah hasil analisis dan `masked_message`. Teks mentah pengguna tidak pernah dikirim ke layanan eksternal.
 
 2. **Stateless Backend Processing (Zero Server-Side Storage)**:
    Backend Flask dan engine `analyze.py` beroperasi secara *stateless*. Server tidak memiliki basis data penyimpanan riwayat pesan pengguna. Teks yang masuk diproses di memori volatil (RAM) dan langsung dibuang setelah respons JSON terkirim.

@@ -29,5 +29,6 @@ docker-compose.override.yml
 
 # Documentation & non-runtime files
 *.md
+topologi.html
 Dockerfile
 docker-compose.yml

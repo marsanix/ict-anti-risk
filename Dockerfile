@@ -13,9 +13,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 # Runtime configuration (overridable at `docker run -e ...`)
+# NOTE: HERMES_API_KEY is deliberately NOT declared here. Secrets must be
+# supplied at runtime (docker run -e, docker compose .env, or platform secret
+# manager); anything baked into ENV is readable by anyone who pulls the image.
 ENV HOST=0.0.0.0 \
     PORT=5000 \
-    WEB_CONCURRENCY=4
+    WEB_CONCURRENCY=4 \
+    HERMES_BASE_URL="" \
+    HERMES_MODEL=hermes-agent \
+    HERMES_TIMEOUT=25
 
 WORKDIR /app
 

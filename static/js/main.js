@@ -25,6 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const riskScoreNum = document.getElementById('riskScoreNum');
     const meterFill = document.getElementById('meterFill');
     const maskedMessageBox = document.getElementById('maskedMessageBox');
+    const narrativeSection = document.getElementById('narrativeSection');
+    const narrativeText = document.getElementById('narrativeText');
+    const narrativeEngineLabel = document.getElementById('narrativeEngineLabel');
     const indicatorsList = document.getElementById('indicatorsList');
     const recommendationsList = document.getElementById('recommendationsList');
     const printReportBtn = document.getElementById('printReportBtn');
@@ -202,6 +205,22 @@ document.addEventListener('DOMContentLoaded', () => {
         // Masked Message Display
         maskedMessageBox.textContent = data.masked_message || originalText;
 
+        // AI Narrative (present only when the Hermes Agent is configured)
+        if (narrativeSection) {
+            if (data.narrative) {
+                narrativeText.textContent = data.narrative;
+                if (narrativeEngineLabel) {
+                    narrativeEngineLabel.textContent = data.narrative_model
+                        ? `Hermes Agent · ${data.narrative_model}`
+                        : 'Hermes Agent';
+                }
+                narrativeSection.style.display = 'block';
+            } else {
+                narrativeText.textContent = '';
+                narrativeSection.style.display = 'none';
+            }
+        }
+
         // Indicators List
         indicatorsList.innerHTML = '';
         if (data.indicators && data.indicators.length > 0) {
@@ -304,7 +323,10 @@ document.addEventListener('DOMContentLoaded', () => {
             risk_score: data.risk_score,
             risk_level: data.risk_level,
             indicators: data.indicators,
-            recommendations: data.recommendations
+            recommendations: data.recommendations,
+            narrative: data.narrative || null,
+            narrative_engine: data.narrative_engine || null,
+            narrative_model: data.narrative_model || null
         };
         history.unshift(entry);
         // Limit to 50 latest entries for browser efficiency
