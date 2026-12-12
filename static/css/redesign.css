@@ -542,6 +542,49 @@
     color: var(--text-muted)
   }
   
+  /* Decorative mascot — fixed watermark in the left gutter on wide
+     screens; on narrower screens it flows in just above the footer. */
+  .mascot-decor {
+    position: fixed;
+    bottom: 18px;
+    left: 12px;
+    width: clamp(120px, 9vw, 150px);
+    height: auto;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    opacity: .95;
+    filter: drop-shadow(0 6px 14px #18252c1f)
+  }
+
+  :root[data-theme=dark] .mascot-decor {
+    opacity: .85;
+    filter: drop-shadow(0 6px 16px #0006)
+  }
+
+  @media(max-width:1499px) {
+    .mascot-decor {
+      position: static;
+      display: block;
+      width: 96px;
+      margin: 12px auto 0;
+      opacity: .9
+    }
+  }
+
+  @media(max-width:800px) {
+    .mascot-decor {
+      width: 84px;
+      margin-top: 10px
+    }
+  }
+
+  @media print {
+    .mascot-decor {
+      display: none !important
+    }
+  }
+
   .history-table-wrapper {
     overflow: auto
   }

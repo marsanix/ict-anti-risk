@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet" />
     <!-- Stylesheet -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet" />
-    <link href="{{ url_for('static', filename='css/redesign.css') }}?v=6" rel="stylesheet" />
+    <link href="{{ url_for('static', filename='css/redesign.css') }}?v=8" rel="stylesheet" />
     <script>
       try {
         document.documentElement.dataset.theme = localStorage.getItem('raksana-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -128,6 +128,17 @@
                   <div class="meter-fill fill-low" id="meterFill" style="width: 0%;"></div>
                 </div>
               </div>
+              <!-- AI Narrative (Hermes Agent) -->
+              <div class="narrative-card" id="narrativeSection" style="display: none;">
+                <div class="narrative-header">
+                  <span><i aria-hidden="true" class="fa-solid fa-robot"></i></span> Penjelasan AI
+                  <span class="narrative-engine-label" id="narrativeEngineLabel">Hermes Agent</span>
+                </div>
+                <p class="narrative-text" id="narrativeText"></p>
+                <p class="narrative-disclaimer">
+                  Skor dan indikator tetap dihitung oleh mesin aturan deterministik. AI hanya menyusun bahasanya.
+                </p>
+              </div>
               <details class="disclosure" id="actionResults" open="">
                 <summary><i aria-hidden="true" class="fa-solid fa-list-check"></i><span>Apa yang harus saya lakukan?</span><i aria-hidden="true" class="fa-solid fa-chevron-down disclosure-arrow"></i></summary>
                 <div class="detail-col">
@@ -144,17 +155,6 @@
                   </div>
                   <div class="masked-box" id="maskedMessageBox">
                     -
-                  </div>
-                  <!-- AI Narrative (Hermes Agent) -->
-                  <div class="narrative-card" id="narrativeSection" style="display: none;">
-                    <div class="narrative-header">
-                      <span><i aria-hidden="true" class="fa-solid fa-robot"></i></span> Penjelasan AI
-                      <span class="narrative-engine-label" id="narrativeEngineLabel">Hermes Agent</span>
-                    </div>
-                    <p class="narrative-text" id="narrativeText"></p>
-                    <p class="narrative-disclaimer">
-                      Skor dan indikator tetap dihitung oleh mesin aturan deterministik. AI hanya menyusun bahasanya.
-                    </p>
                   </div>
                   <!-- Detail Grid: Indicators & Recommendations -->
                   <div class="detail-grid">
@@ -364,6 +364,9 @@
     </main>
     <!-- Toast Notification -->
     <div aria-live="polite" class="toast" id="toastNotification" role="status"></div>
+    <!-- Decorative mascot: fixed in the left gutter on wide screens,
+         flows in above the footer on narrower screens (see redesign.css) -->
+    <img alt="" aria-hidden="true" class="mascot-decor" height="353" src="{{ url_for('static', filename='img/maskot.png') }}" width="330" />
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container">
